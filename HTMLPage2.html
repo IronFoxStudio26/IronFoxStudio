@@ -164,6 +164,171 @@ body.board-open{overflow:hidden}
   body { -webkit-text-size-adjust: 100%; }
 }
 </style>
+
+<style id="projects-mobile-final-fix">
+/* Final phone layout: only affects screens up to 760px */
+@media (max-width:760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  header {
+    position:relative;
+    top:auto; left:auto;
+    background:rgba(3,7,17,.97);
+  }
+  nav {
+    min-height:0;
+    padding:12px 14px 10px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:9px 14px;
+  }
+  .logo { font-size:clamp(17px,4.8vw,21px); }
+  .menu {
+    order:3;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:clamp(18px,6vw,30px);
+  }
+  .menu a { font-size:13px; padding:5px 0; }
+  .profile-box { order:2; }
+  #signUpBtn { min-height:38px; padding:6px 11px; font-size:12px; }
+  #signUpBtn img { width:25px; height:25px; }
+
+  .scene {
+    height:calc(100svh - 112px);
+    min-height:480px;
+    min-height:calc(100svh - 112px);
+    max-height:none;
+  }
+  .scene-image {
+    object-fit:cover;
+    object-position:58% center;
+    transform-origin:58% 40%;
+  }
+  .scene.board-zoom .scene-image { transform:scale(1.18); }
+  .board-hotspot {
+    left:3%;
+    top:27%;
+    width:94%;
+    height:42%;
+    border-radius:8px;
+  }
+  .scene-hint {
+    bottom:12px;
+    width:max-content;
+    max-width:90%;
+    padding:8px 12px;
+    white-space:normal;
+    text-align:center;
+    font-size:9px;
+    letter-spacing:.06em;
+  }
+
+  .hub-backdrop {
+    position:fixed;
+    inset:0;
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:8px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .hub-backdrop.open { display:flex; }
+  .hub-window {
+    width:100%;
+    max-width:560px;
+    max-height:calc(100svh - 16px);
+    margin:auto;
+    overflow-y:auto;
+    overflow-x:hidden;
+    border-width:5px;
+    border-radius:12px;
+  }
+  .hub-top {
+    position:sticky;
+    top:0;
+    z-index:5;
+    gap:10px;
+    padding:11px 12px;
+  }
+  .hub-brand img { width:36px; height:36px; }
+  .hub-kicker { font-size:8px; letter-spacing:.14em; }
+  .hub-title { font-size:clamp(19px,5vw,25px); }
+  .hub-user { font-size:11px; }
+  .hub-close { width:36px; height:36px; font-size:22px; }
+  .hub-content { padding:12px 10px 10px; }
+  .hub-intro { display:block; margin-bottom:8px; }
+  .hub-intro h2 { font-size:19px; }
+  .hub-intro p { font-size:12px; line-height:1.45; }
+  .wall-count { display:inline-block; margin-top:8px; padding:6px 9px; }
+
+  /* Stack project cards vertically so the full list is easy to browse by touch. */
+  .game-list {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:12px;
+    overflow:visible;
+    padding:12px 3px 14px;
+    scroll-snap-type:none;
+    touch-action:pan-y;
+  }
+  .project-card {
+    display:grid;
+    grid-template-columns:minmax(96px,34%) minmax(0,1fr);
+    flex:none;
+    width:100%;
+    min-height:116px;
+    overflow:hidden;
+    border-width:5px;
+    border-bottom-width:8px;
+    transform:none;
+    scroll-snap-align:none;
+  }
+  .project-card:nth-child(even) { transform:none; }
+  .project-card:hover,
+  .project-card:focus-visible { transform:none; }
+  .project-pin { top:-9px; width:13px; height:13px; }
+  .project-card img {
+    width:100%;
+    height:100%;
+    min-height:108px;
+    max-height:150px;
+    object-fit:cover;
+  }
+  .project-info { min-width:0; padding:9px 9px 10px; }
+  .project-tag { font-size:8px; letter-spacing:.08em; line-height:1.3; }
+  .project-info h3 { margin:5px 0; font-size:clamp(14px,3.8vw,17px); }
+  .project-info p { min-height:0; font-size:11px; line-height:1.35; }
+  .project-enter { margin-top:7px; font-size:9px; letter-spacing:.07em; }
+  .wall-footer {
+    flex-wrap:wrap;
+    justify-content:center;
+    text-align:center;
+    gap:6px 12px;
+    padding-top:9px;
+    font-size:8px;
+    letter-spacing:.07em;
+  }
+}
+@media (max-width:390px) {
+  nav { padding:10px 10px 8px; gap:8px 10px; }
+  .menu { gap:16px; }
+  .menu a { font-size:12px; }
+  .scene { height:calc(100svh - 106px); min-height:450px; }
+  .scene-image { object-position:60% center; }
+  .board-hotspot { top:29%; height:39%; }
+  .hub-backdrop { padding:5px; }
+  .hub-window { max-height:calc(100svh - 10px); }
+  .project-card { grid-template-columns:104px minmax(0,1fr); }
+  .project-info { padding:8px; }
+  .project-info p { font-size:10px; }
+}
+</style>
+
 </head>
 <body>
 <header>
