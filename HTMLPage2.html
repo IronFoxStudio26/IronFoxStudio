@@ -347,6 +347,27 @@ body.board-open{overflow:hidden}
 }
 </style>
 
+
+<style id="ironfox-projects-mobile-final-tuning">
+/* Subtle phone-only adjustment: make the project wall slightly larger and lower. */
+@media (max-width: 760px) {
+  .scene-image-mobile {
+    transform: scale(1.045) translateY(1.2%) !important;
+    transform-origin: center center !important;
+  }
+  .board-hotspot {
+    left: 2% !important;
+    top: 25% !important;
+    width: 96% !important;
+    height: 42% !important;
+  }
+}
+@media (max-width: 390px) {
+  .scene-image-mobile {
+    transform: scale(1.035) translateY(1%) !important;
+  }
+}
+</style>
 </head>
 <body>
 <header>
