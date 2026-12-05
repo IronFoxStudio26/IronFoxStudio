@@ -744,6 +744,31 @@
 	<link rel="stylesheet" href="universe.css">
 <link rel="stylesheet" href="page-universe.css">
 	<link rel="stylesheet" href="ironfox-3d-pages.css">
+
+<style id="ironfox-mobile-adaptation">
+/* Mobile-only adaptation. Desktop presentation is intentionally unchanged. */
+@media (max-width: 700px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, video, iframe { max-width: 100%; }
+  input, select, textarea, button { max-width: 100%; }
+  p, li, a, h1, h2, h3 { overflow-wrap: anywhere; }
+  main, section, article { min-width: 0; }
+}
+@media (max-width: 390px) {
+  body { -webkit-text-size-adjust: 100%; }
+}
+</style>
+
+<style id="ironfox-game-mobile">
+@media (max-width: 650px) {
+  .if-game-detail { width:calc(100% - 24px); margin:12px auto 36px; padding:16px; border-radius:18px; }
+  .if-game-hero { grid-template-columns:minmax(0,1fr); gap:18px; text-align:center; }
+  .if-game-icon { width:min(48vw,170px); margin:0 auto; }
+  .if-meta { justify-content:center; }
+  .if-game-description { padding:17px; font-size:15px; line-height:1.7; }
+  .if-game-section-title { font-size:clamp(22px,6vw,30px); }
+}
+</style>
 </head>
 
 	<body>
@@ -758,7 +783,7 @@
 
 				<div class="menu">
 
-					<a href="HTMLPage2.html">Games</a>
+					<a href="HTMLPage2.html">PROJECTS</a>
 					<a href="About.html">About</a>
 					<a href="Contacts.html">Contacts</a>
 				</div>

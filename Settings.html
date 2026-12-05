@@ -1,6 +1,26 @@
 <!DOCTYPE html>
 
 <html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#171a21">
+	<title>Settings | Iron Fox Studio</title>
+
+<style id="ironfox-mobile-adaptation">
+/* Mobile-only adaptation. Desktop presentation is intentionally unchanged. */
+@media (max-width: 700px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  img, video, iframe { max-width: 100%; }
+  input, select, textarea, button { max-width: 100%; }
+  p, li, a, h1, h2, h3 { overflow-wrap: anywhere; }
+  main, section, article { min-width: 0; }
+}
+@media (max-width: 390px) {
+  body { -webkit-text-size-adjust: 100%; }
+}
+</style>
+</head>
 
 	<header>
 
@@ -1086,4 +1106,19 @@ header {
 
 	<link rel="stylesheet" href="universe.css"><link rel="stylesheet" href="page-universe.css"><script src="universe.js" defer></script>
 <script src="page-universe.js" defer></script></body>
+
+<style id="ironfox-settings-mobile">
+@media (max-width: 700px) {
+  header { box-sizing:border-box; height:auto; min-height:64px; padding:12px 16px; gap:10px; flex-wrap:wrap; }
+  header .logo { font-size:clamp(20px,6vw,26px); }
+  .container { display:flex; flex-direction:column; min-height:calc(100svh - 64px); }
+  .sidebar { box-sizing:border-box; width:100%; padding:14px 12px; border-right:0; border-bottom:1px solid rgba(255,255,255,.08); }
+  .sidebar h2 { margin:0 0 10px; }
+  .sidebar a { display:inline-flex; align-items:center; padding:10px 12px; margin:4px; }
+  .content { box-sizing:border-box; width:100%; padding:28px 16px; }
+  .card { max-width:100%; }
+  .content input, .content select, .content textarea { box-sizing:border-box; width:100%; }
+  .saveBtn { padding:12px 24px; }
+}
+</style>
 </html>
