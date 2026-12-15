@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#245b91"><title>Виртуальный компьютер — Iron Fox Studio</title><link rel="stylesheet" href="retro-os.css"></head>
+<body class="os-xp" id="osBody">
+<div class="os-screen" id="desktop">
+  <div class="desktop-icons" id="desktopIcons">
+    <button class="desktop-icon" data-app="computer"><span>🖥️</span><small>Мой компьютер</small></button>
+    <button class="desktop-icon" data-app="games"><span>🎮</span><small>Игры</small></button>
+    <button class="desktop-icon" data-app="paint"><span>🎨</span><small>Paint</small></button>
+    <button class="desktop-icon" data-app="notepad"><span>📝</span><small>Блокнот</small></button>
+    <button class="desktop-icon" data-app="recycle"><span>🗑️</span><small>Корзина</small></button>
+  </div>
+  <div class="os-window" id="appWindow" hidden>
+    <div class="window-titlebar"><span id="windowTitle">Мой компьютер</span><div><button id="minWindow" aria-label="Свернуть">_</button><button id="maxWindow" aria-label="Развернуть">□</button><button id="closeWindow" aria-label="Закрыть">×</button></div></div>
+    <div class="window-toolbar"><span>Файл</span><span>Правка</span><span>Вид</span><span>Справка</span></div>
+    <div class="window-content" id="windowContent"></div>
+  </div>
+  <div class="start-menu" id="startMenu" hidden>
+    <div class="start-user">IRON FOX · USER</div>
+    <button data-app="games">🎮 Игры</button><button data-app="paint">🎨 Paint</button><button data-app="notepad">📝 Блокнот</button><button data-app="computer">🖥️ Мой компьютер</button>
+    <button class="shutdown" id="backRoom">⏻ Вернуться в комнату</button>
+  </div>
+  <div class="taskbar">
+    <button class="start-button" id="startButton">⊞ <span>Пуск</span></button>
+    <div class="task-running" id="taskRunning"></div>
+    <div class="tray"><span class="tray-sound">🔊</span><span id="clock">12:00</span></div>
+  </div>
+</div>
+<div class="os-switcher">
+  <a href="index.html" class="back-room">← В комнату</a>
+  <div class="switch-label">ВИРТУАЛЬНАЯ СИСТЕМА</div>
+  <button id="switchXP" class="switch-choice active">Windows XP</button>
+  <button id="switch7" class="switch-choice">Windows 7</button>
+  <button id="fullScreen">⛶ На весь экран</button>
+</div>
+<div class="os-boot" id="osBoot"><div class="boot-logo" id="bootLogo">Microsoft Windows</div><div class="boot-loader"><i></i><i></i><i></i><i></i></div><p>Запуск Windows...</p></div>
+<script src="retro-os.js"></script>
+</body></html>
