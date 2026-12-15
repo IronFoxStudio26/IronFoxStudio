@@ -31,11 +31,56 @@
   }));
   selectHomeOS("xp");
 
+  const powerButton = document.getElementById("computerPower");
+  const powerLed = document.getElementById("computerPowerLed");
+  const crtShell = document.querySelector(".crt-shell");
+  const crtBootScreen = document.getElementById("crtBootScreen");
+  const crtBootMessage = document.getElementById("crtBootMessage");
+  let computerState = "off";
+  let bootTimer = null;
+
+  function setComputerState(state) {
+    computerState = state;
+    crtShell?.classList.toggle("computer-off", state === "off");
+    crtShell?.classList.toggle("computer-booting", state === "booting");
+    crtShell?.classList.toggle("computer-on", state === "on");
+    powerButton?.setAttribute("aria-pressed", String(state !== "off"));
+    powerButton?.setAttribute("aria-label", state === "off" ? "Включить компьютер" : "Выключить компьютер");
+    if (powerLed) powerLed.classList.toggle("lit", state !== "off");
+    if (crtBootScreen) {
+      crtBootScreen.classList.toggle("visible", state === "booting");
+      crtBootScreen.setAttribute("aria-hidden", String(state !== "booting"));
+    }
+  }
+
+  powerButton?.addEventListener("click", () => {
+    clickSound();
+    if (computerState === "off") {
+      setComputerState("booting");
+      if (crtBootMessage) {
+        crtBootMessage.textContent = selectedOS === "win7"
+          ? "Starting Windows 7..."
+          : "Запуск Windows XP...";
+      }
+      window.clearTimeout(bootTimer);
+      bootTimer = window.setTimeout(() => {
+        setComputerState("on");
+        if (crtBootMessage) crtBootMessage.textContent = "Система готова";
+      }, 3600);
+    } else {
+      window.clearTimeout(bootTimer);
+      setComputerState("off");
+    }
+  });
+
   openButton?.addEventListener("click", () => {
+    if (computerState !== "on") return;
     boot.classList.add("show");
     boot.setAttribute("aria-hidden", "false");
     window.setTimeout(() => { window.location.href = `retro-os.html?os=${selectedOS}`; }, 850);
   });
+
+  setComputerState("off");
 
   function clickSound() {
     try {

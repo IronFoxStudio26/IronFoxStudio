@@ -43,3 +43,110 @@
   .screen-os-switch{right:9%;top:8%;gap:2px;padding:2px}
   .screen-os-switch button{min-width:22px;padding:3px 5px;font-size:8px}
 }
+
+
+/* Stage 3 — tactile CRT power-on sequence */
+.crt-shell { position: relative; }
+.crt-screen { cursor: pointer; }
+.crt-shell.computer-off .crt-screen {
+  background: #080a0b !important;
+  box-shadow: inset 0 0 28px #000, 0 0 2px #000;
+}
+.crt-shell.computer-off .screen-desktop-preview,
+.crt-shell.computer-booting .screen-desktop-preview { opacity: 0 !important; }
+.crt-shell.computer-off .glass-glare { opacity: .08; }
+.crt-shell.computer-off .power-led { background: #51483d !important; box-shadow: none !important; }
+.crt-shell.computer-on .power-led,
+.crt-shell.computer-booting .power-led {
+  background: #63d56b !important;
+  box-shadow: 0 0 8px #63d56b, 0 0 16px #63d56b88 !important;
+}
+.crt-power-button {
+  appearance: none;
+  border: 1px solid #827a6c;
+  border-radius: 50%;
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  margin: 0 5px;
+  cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #fff8df, #a69b88 65%, #62594d);
+  box-shadow: 0 1px 2px #2b2118, inset 0 1px 2px #fff9;
+  vertical-align: middle;
+}
+.crt-power-button:active { transform: translateY(1px); box-shadow: inset 0 2px 3px #40372d; }
+.crt-power-button:focus-visible { outline: 2px solid #4d9bd0; outline-offset: 3px; }
+.crt-boot-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(8px, 2vh, 18px);
+  color: #dce8f1;
+  background: radial-gradient(ellipse at center, #183047 0%, #07101a 72%, #020406 100%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .25s ease;
+  overflow: hidden;
+}
+.crt-boot-screen.visible { opacity: 1; visibility: visible; }
+.crt-boot-screen:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, #0005 4px);
+  opacity: .38;
+}
+.crt-boot-brand {
+  font: 700 clamp(13px, 2.2vw, 25px)/1.1 Arial, sans-serif;
+  letter-spacing: .12em;
+  text-shadow: 0 0 12px #9dcfff99;
+}
+.crt-boot-brand span { display: block; text-align: center; font-size: .45em; letter-spacing: .35em; margin-top: 5px; }
+.crt-boot-message { font: 10px/1.4 Consolas, monospace; color: #b8cbd8; }
+.crt-boot-bar {
+  width: min(42%, 150px);
+  height: 5px;
+  border: 1px solid #8195a3;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #07101a;
+}
+.crt-boot-bar i {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #6bb5e8, #e0f6ff, #6bb5e8);
+  box-shadow: 0 0 8px #8bd1ff;
+  animation: crtBootProgress 1.15s ease-in-out infinite;
+}
+.crt-shell.computer-booting .crt-screen {
+  animation: crtWake 3.6s ease-out both;
+}
+.crt-shell.computer-on .crt-screen {
+  background: #0a1620;
+  box-shadow: inset 0 0 18px #9dd5ff22;
+}
+@keyframes crtBootProgress {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(310%); }
+}
+@keyframes crtWake {
+  0% { filter: brightness(0); }
+  8% { filter: brightness(2.4); }
+  15% { filter: brightness(.15); }
+  26% { filter: brightness(1.7); }
+  42% { filter: brightness(.7); }
+  58% { filter: brightness(1.25); }
+  100% { filter: brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .crt-shell.computer-booting .crt-screen,
+  .crt-boot-bar i { animation-duration: .01ms; }
+}

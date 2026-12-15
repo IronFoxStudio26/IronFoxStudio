@@ -58,7 +58,7 @@
                 <div class="preview-center"><strong>Windows XP</strong><small>Нажми, чтобы войти</small></div>
                 <div class="preview-taskbar"><b>⊞ Пуск</b><i>11:22</i></div>
               </div>
-              <span class="glass-glare"></span>
+              <div class="crt-boot-screen" id="crtBootScreen" aria-hidden="true"><div class="crt-boot-brand">IRON FOX <span>COMPUTER</span></div><div class="crt-boot-message" id="crtBootMessage">Проверка оборудования...</div><div class="crt-boot-bar"><i></i></div></div><span class="glass-glare"></span>
             </div>
           </button>
           <div class="screen-os-switch" role="group" aria-label="Выбрать систему">
@@ -66,7 +66,7 @@
             <button type="button" data-home-os="win7" aria-pressed="false">7</button>
           </div>
           <div class="crt-logo">IRON FOX <small>COMPUTER</small></div>
-          <div class="crt-controls"><span></span><span></span><span></span><b class="power-led"></b></div>
+          <div class="crt-controls"><span></span><span></span><span></span><button class="crt-power-button" id="computerPower" type="button" aria-label="Включить компьютер" aria-pressed="false" title="Питание компьютера"></button><b class="power-led" id="computerPowerLed"></b></div>
         </div>
         <div class="crt-neck"></div>
         <div class="crt-foot"></div>
@@ -96,7 +96,7 @@
   <div class="room-caption">
     <span class="caption-led"></span>
     <span>ВЫБЕРИ СВОЮ WINDOWS</span>
-    <small>XP или Windows 7 — затем нажми на экран</small>
+    <small>Нажми кнопку питания, дождись загрузки и выбери Windows</small>
   </div>
 </main>
 
