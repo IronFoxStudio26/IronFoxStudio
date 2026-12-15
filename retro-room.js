@@ -2,6 +2,8 @@
   const openButton = document.getElementById("openComputer");
   const boot = document.getElementById("bootOverlay");
   const musicButton = document.getElementById("musicToggle");
+  const nextTrackButton = document.getElementById("nextTrack");
+  const trackSpeaker = document.getElementById("trackSpeaker");
   const speaker = document.getElementById("musicSpeaker");
   const toast = document.getElementById("musicToast");
   const osSwitches = [...document.querySelectorAll("[data-home-os]")];
@@ -9,7 +11,7 @@
   const previewTitle = document.querySelector(".preview-center strong");
   const previewHint = document.querySelector(".preview-center small");
   let selectedOS = "xp";
-  let audioContext = null, musicTimer = null, noteIndex = 0, isPlaying = false;
+  let audioContext = null, musicTimer = null, noteIndex = 0, isPlaying = false, currentTrackIndex = 0;
   let toastTimer = null;
 
   function selectHomeOS(os) {
@@ -50,26 +52,39 @@
     } catch (_) {}
   }
 
-  // Original short chiptune loop synthesized locally; no copyrighted recording is used.
-  const melody = [523,659,784,659,587,698,880,698,523,659,784,1046,880,784,659,587,440,523,659,784,659,587,523,392];
+  // Original melodies synthesized locally in a nostalgic early-2000s computer style.
+  // They are not recordings of Microsoft/Windows system music.
+  const tracks = [
+    { name: "XP Melody 1", notes: [523,659,784,659,587,698,880,698,523,659,784,1046,880,784,659,587,440,523,659,784,659,587,523,392] },
+    { name: "XP Melody 2", notes: [392,494,587,659,587,494,440,523,659,784,659,523,392,440,523,587,523,440,392,330,392,494,523,494] },
+    { name: "Retro Startup", notes: [659,784,988,784,659,587,659,784,880,784,659,523,587,659,784,659,587,494,523,659,784,988,784,659] },
+    { name: "Pixel Dreams", notes: [523,587,659,784,880,784,659,587,523,659,784,880,1046,880,784,659,587,659,784,659,523,440,523,587] }
+  ];
   function playNote() {
     if (!audioContext || !isPlaying) return;
     const now = audioContext.currentTime;
-    const freq = melody[noteIndex % melody.length];
+    const notes = tracks[currentTrackIndex].notes;
+    const freq = notes[noteIndex % notes.length];
     const osc = audioContext.createOscillator(), gain = audioContext.createGain();
-    osc.type = "triangle"; osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.045, now + .018);
+    osc.type = currentTrackIndex === 2 ? "square" : "triangle";
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(.0001, now); gain.gain.exponentialRampToValueAtTime(.042, now + .018);
     gain.gain.exponentialRampToValueAtTime(.0001, now + .19);
     osc.connect(gain); gain.connect(audioContext.destination); osc.start(now); osc.stop(now + .2);
     if (noteIndex % 4 === 0) {
       const bass = audioContext.createOscillator(), bg = audioContext.createGain();
       bass.type = "sine"; bass.frequency.setValueAtTime(freq / 2, now);
-      bg.gain.setValueAtTime(.0001, now); bg.gain.exponentialRampToValueAtTime(.025, now + .02);
+      bg.gain.setValueAtTime(.0001, now); bg.gain.exponentialRampToValueAtTime(.022, now + .02);
       bg.gain.exponentialRampToValueAtTime(.0001, now + .24);
       bass.connect(bg); bg.connect(audioContext.destination); bass.start(now); bass.stop(now + .25);
     }
     noteIndex++;
   }
+  function startCurrentTrack() {
+    clearInterval(musicTimer); noteIndex = 0;
+    if (isPlaying) { playNote(); musicTimer = setInterval(playNote, 220); }
+  }
+
   function showToast(message) {
     toast.textContent = message; toast.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 2100);
@@ -86,12 +101,21 @@
     musicButton.setAttribute("aria-label", isPlaying ? "Выключить музыку" : "Включить музыку");
     speaker.classList.toggle("is-playing", isPlaying);
     if (isPlaying) {
-      noteIndex = 0; playNote(); musicTimer = setInterval(playNote, 220);
-      showToast("♫ Ретро-мелодия играет");
+      startCurrentTrack();
+      showToast("♫ " + tracks[currentTrackIndex].name);
     } else {
       clearInterval(musicTimer); musicTimer = null;
       showToast("Музыка выключена");
     }
+  });
+
+  nextTrackButton?.addEventListener("click", () => {
+    clickSound();
+    currentTrackIndex = (currentTrackIndex + 1) % tracks.length;
+    startCurrentTrack();
+    trackSpeaker?.classList.add("track-changed");
+    showToast("♫ Выбрано: " + tracks[currentTrackIndex].name);
+    window.setTimeout(() => trackSpeaker?.classList.remove("track-changed"), 500);
   });
 
   // Keep the existing account menu behavior; Firebase.js continues to own authentication.

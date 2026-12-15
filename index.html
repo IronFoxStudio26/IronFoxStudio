@@ -42,8 +42,10 @@
   </div>
 
   <section class="computer-scene" aria-label="Ретро-компьютер">
-    <div class="speaker speaker-left" aria-hidden="true">
-      <div class="speaker-top"></div><div class="speaker-driver"><i></i></div><div class="speaker-port"></div><div class="speaker-led"></div>
+    <div class="speaker speaker-left" id="trackSpeaker">
+      <div class="speaker-top"></div><div class="speaker-driver"><i></i></div><div class="speaker-port"></div>
+      <button class="speaker-track" id="nextTrack" type="button" aria-label="Следующая мелодия" title="Переключить мелодию">♫</button>
+      <div class="speaker-led" id="trackLed"></div><div class="speaker-label">NEXT TRACK</div>
     </div>
 
     <div class="crt-wrap">
