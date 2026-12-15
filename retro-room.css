@@ -150,3 +150,82 @@
   .crt-shell.computer-booting .crt-screen,
   .crt-boot-bar i { animation-duration: .01ms; }
 }
+
+
+/* Stage 5 — photorealistic retro computer room.
+   Existing controls remain in the DOM; only their hit areas are aligned to the new scene. */
+.room-stage {
+  min-height: calc(100vh - 112px); height: calc(100vh - 112px);
+  display:flex; align-items:center; justify-content:center; overflow:hidden; background:#21180f;
+}
+.room-wall, .room-floor, .room-caption { display:none !important; }
+.computer-scene {
+  position:relative; left:auto; bottom:auto; transform:none;
+  width:min(100vw,1280px,calc((100vh - 112px)*1.5)); height:auto; min-height:0;
+  aspect-ratio:3/2; display:block;
+  background:#21180f url("assets/retro-room-realistic.png") center/100% 100% no-repeat;
+  overflow:hidden;
+}
+.crt-wrap, .crt-shell, .crt-bezel, .crt-controls { display:contents; }
+.crt-neck, .crt-foot, .crt-logo, .crt-controls > span:not(.power-led),
+.system-tower, .desk-top, .desk-front, .speaker-top, .speaker-driver,
+.speaker-port, .speaker-label { display:none !important; }
+#openComputer {
+  position:absolute; z-index:5; left:23.6%; top:21.1%; width:33.4%; height:37.2%;
+  display:block; margin:0; padding:0; border:0; border-radius:4%; background:transparent;
+  box-shadow:none; overflow:hidden;
+}
+#openComputer .crt-glass { width:100%; height:100%; border-radius:4%; background:#070a0c; box-shadow:inset 0 0 28px #000; }
+#openComputer .screen-desktop-preview, #openComputer .crt-boot-screen { border-radius:4%; }
+#computerPower {
+  position:absolute; z-index:8; left:54.4%; top:63%; width:3.2%; height:4.1%;
+  min-width:22px; min-height:22px; margin:0; padding:0; border:0; border-radius:50%;
+  background:transparent; box-shadow:none; cursor:pointer;
+}
+#computerPower:active { transform:scale(.94); }
+#computerPower:focus-visible { outline:2px solid #e8c67b; outline-offset:3px; }
+.power-led { position:absolute; z-index:7; left:51.8%; top:63.6%; width:7px; height:7px;
+  border-radius:50%; background:#51483d; pointer-events:none; }
+.crt-shell.computer-on .power-led, .crt-shell.computer-booting .power-led {
+  background:#63d56b !important; box-shadow:0 0 8px #63d56b,0 0 16px #63d56b88 !important;
+}
+.crt-shell.computer-off #openComputer .screen-desktop-preview,
+.crt-shell.computer-booting #openComputer .screen-desktop-preview { opacity:0 !important; }
+.crt-shell.computer-off #openComputer .crt-glass { background:#080a0b; box-shadow:inset 0 0 28px #000; }
+.crt-shell.computer-booting #openComputer { animation:crtWake 3.6s ease-out both; }
+.crt-shell.computer-on #openComputer .crt-glass { background:#0a1620; box-shadow:inset 0 0 18px #9dd5ff22; }
+.screen-os-switch { position:absolute; z-index:10; left:48.5%; top:22.5%; right:auto; display:flex; }
+.speaker { position:absolute; z-index:9; top:42.5%; bottom:auto; width:12.5%; height:32%; padding:0;
+  border:0; border-radius:0; background:transparent; box-shadow:none; pointer-events:none; }
+.speaker-left { left:5.5%; }
+.speaker-right { left:62.5%; right:auto; }
+.speaker-track, .speaker-power { position:absolute; z-index:2; display:grid; place-items:center; pointer-events:auto;
+  width:clamp(24px,2.6vw,36px); height:clamp(24px,2.6vw,36px); right:7%; bottom:7%;
+  border:1px solid #847968; border-radius:50%; color:#504638;
+  background:radial-gradient(circle at 35% 30%,#fff8e9,#c2b9a7 70%,#847967);
+  box-shadow:0 2px 4px #160f0a88,inset 0 1px 2px #fff9; cursor:pointer;
+}
+.speaker-power { color:transparent; }
+.speaker-track { font-size:15px; }
+.speaker-track:active, .speaker-power:active { transform:translateY(1px); }
+.speaker-led { position:absolute; left:15%; bottom:9%; width:7px; height:7px; border-radius:50%;
+  background:#686254; border:1px solid #403a30; pointer-events:none; }
+.speaker-right.is-playing .speaker-led { background:#51bd65; box-shadow:0 0 9px #51bd65; }
+.speaker-left.track-changed .speaker-led { background:#d7a54a; box-shadow:0 0 8px #d7a54a; }
+@media(max-width:850px) {
+  .room-stage { min-height:calc(100svh - 104px); height:calc(100svh - 104px); }
+  .computer-scene { width:min(100vw,calc((100svh - 104px)*1.5)); }
+  #computerPower { min-width:18px; min-height:18px; }
+  .screen-os-switch { left:48%; top:22%; }
+}
+@media(max-width:560px) {
+  .room-stage { min-height:calc(100svh - 104px); height:calc(100svh - 104px); }
+  .computer-scene { width:100vw; }
+  #openComputer { left:23.6%; top:21.1%; width:33.4%; height:37.2%; }
+  #computerPower { left:54.4%; top:63%; width:4%; height:5%; min-width:17px; min-height:17px; }
+  .screen-os-switch { left:47%; top:22%; gap:2px; padding:2px; }
+  .screen-os-switch button { min-width:22px; padding:3px 5px; font-size:8px; }
+  .speaker { top:42.5%; height:32%; }
+  .speaker-track, .speaker-power { width:22px; height:22px; right:5%; bottom:7%; }
+  .speaker-led { width:5px; height:5px; }
+}
