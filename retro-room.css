@@ -299,3 +299,47 @@
   .computer-scene::before,
   .computer-scene::after { transition-duration:.01ms; }
 }
+
+
+/* Full-screen room presentation; keep the scene aspect ratio without header/footer bars. */
+html, body.retro-home {
+  width:100%;
+  min-width:0;
+  min-height:100%;
+  margin:0;
+  overflow:hidden;
+}
+body.retro-home {
+  min-height:100svh;
+  background:#100d0b;
+}
+.retro-topbar,
+.retro-footer {
+  display:none !important;
+}
+.room-stage {
+  width:100vw;
+  height:100svh;
+  min-height:100svh;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+}
+.computer-scene {
+  width:min(100vw, calc(100svh * 16 / 9));
+  height:min(100svh, calc(100vw * 9 / 16));
+  max-width:none;
+  max-height:none;
+  aspect-ratio:16 / 9;
+  flex:0 0 auto;
+}
+
+/* Retire the old decorative room controls without removing their JS or markup. */
+.speaker,
+.screen-os-switch,
+.music-toast {
+  display:none !important;
+}
+
+/* Keep the computer's own physical power hit-area available for the next stage. */
+#computerPower { pointer-events:auto; }
