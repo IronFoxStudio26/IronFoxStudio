@@ -14,6 +14,21 @@
   let audioContext = null, musicTimer = null, noteIndex = 0, isPlaying = false, currentTrackIndex = 0;
   let toastTimer = null;
 
+  // Independent room lighting: this switch never starts or stops the computer.
+  const roomLightSwitch = document.getElementById("roomLightSwitch");
+  const roomStage = document.querySelector(".room-stage");
+  roomLightSwitch?.addEventListener("click", () => {
+    const lightsOn = roomStage?.classList.toggle("lights-on") ?? false;
+    roomLightSwitch.setAttribute("aria-pressed", String(lightsOn));
+    roomLightSwitch.setAttribute(
+      "aria-label",
+      lightsOn ? "Выключить потолочный свет" : "Включить потолочный свет"
+    );
+    roomLightSwitch.title = lightsOn
+      ? "Выключить потолочный свет"
+      : "Включить потолочный свет";
+  });
+
   function selectHomeOS(os) {
     selectedOS = os === "win7" ? "win7" : "xp";
     osSwitches.forEach(button => {
@@ -38,6 +53,50 @@
   const crtBootMessage = document.getElementById("crtBootMessage");
   let computerState = "off";
   let bootTimer = null;
+  let startupSource = null;
+  const startupBuffers = {};
+  const startupAudioFiles = {
+    xp: "assets/audio/xp-inspired-startup.wav",
+    win7: "assets/audio/win7-inspired-startup.wav"
+  };
+  // Preload original, locally generated startup themes before the power button is used.
+  const startupAudioReady = Promise.all(Object.entries(startupAudioFiles).map(async ([os, url]) => {
+    try {
+      const response = await fetch(url);
+      if (!response.ok) throw new Error("Startup audio could not be loaded");
+      const bytes = await response.arrayBuffer();
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioContext) audioContext = new Ctx();
+      startupBuffers[os] = await audioContext.decodeAudioData(bytes);
+    } catch (_) { /* The computer still boots silently if audio is unavailable. */ }
+  }));
+
+  function stopStartupSound() {
+    if (startupSource) {
+      try { startupSource.stop(); } catch (_) {}
+      startupSource = null;
+    }
+  }
+
+  function scheduleStartupSound(os) {
+    if (!audioContext) return;
+    startupAudioReady.then(() => {
+      if (computerState !== "booting" || !startupBuffers[os] || !audioContext) return;
+      stopStartupSound();
+      const source = audioContext.createBufferSource();
+      const gain = audioContext.createGain();
+      source.buffer = startupBuffers[os];
+      gain.gain.value = 0.72;
+      source.connect(gain);
+      gain.connect(audioContext.destination);
+      startupSource = source;
+      // Schedule from the physical power-button gesture, aligned with the boot animation.
+      source.start(Math.max(audioContext.currentTime + 0.05, bootAudioStart + 3.6));
+      source.onended = () => { if (startupSource === source) startupSource = null; };
+    });
+  }
+  let bootAudioStart = 0;
 
   function setComputerState(state) {
     computerState = state;
@@ -56,7 +115,13 @@
   powerButton?.addEventListener("click", () => {
     clickSound();
     if (computerState === "off") {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!audioContext && Ctx) audioContext = new Ctx();
+      if (audioContext?.state === "suspended") audioContext.resume();
+      bootAudioStart = audioContext ? audioContext.currentTime : 0;
+      const bootOS = selectedOS;
       setComputerState("booting");
+      scheduleStartupSound(bootOS);
       if (crtBootMessage) {
         crtBootMessage.textContent = selectedOS === "win7"
           ? "Starting Windows 7..."
@@ -69,6 +134,7 @@
       }, 3600);
     } else {
       window.clearTimeout(bootTimer);
+      stopStartupSound();
       setComputerState("off");
     }
   });
