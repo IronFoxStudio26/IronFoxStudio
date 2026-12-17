@@ -103,6 +103,9 @@
     crtShell?.classList.toggle("computer-off", state === "off");
     crtShell?.classList.toggle("computer-booting", state === "booting");
     crtShell?.classList.toggle("computer-on", state === "on");
+    document.querySelector(".computer-scene")?.classList.toggle("computer-off", state === "off");
+    document.querySelector(".computer-scene")?.classList.toggle("computer-booting", state === "booting");
+    document.querySelector(".computer-scene")?.classList.toggle("computer-on", state === "on");
     powerButton?.setAttribute("aria-pressed", String(state !== "off"));
     powerButton?.setAttribute("aria-label", state === "off" ? "Включить компьютер" : "Выключить компьютер");
     if (powerLed) powerLed.classList.toggle("lit", state !== "off");
