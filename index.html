@@ -58,12 +58,13 @@
         <div class="crt-bezel">
           <button class="crt-screen" id="openComputer" type="button" aria-label="Открыть виртуальный компьютер">
             <div class="crt-glass">
-              <div class="screen-desktop-preview">
-                <div class="preview-icons"><span>🖥️<small>Мой компьютер</small></span><span>🗑️<small>Корзина</small></span><span>🎮<small>Игры</small></span></div>
-                <div class="preview-center"><strong>Windows XP</strong><small>Нажми, чтобы войти</small></div>
-                <div class="preview-taskbar"><b>⊞ Пуск</b><i>11:22</i></div>
-              </div>
-              <div class="crt-boot-screen" id="crtBootScreen" aria-hidden="true"><div class="crt-boot-brand">IRON FOX <span>COMPUTER</span></div><div class="crt-boot-message" id="crtBootMessage">Проверка оборудования...</div><div class="crt-boot-bar"><i></i></div></div><span class="glass-glare"></span>
+              <div class="screen-desktop-preview" id="screenDesktopPreview" aria-hidden="true"></div>
+              <iframe class="xp-live-screen" id="xpLiveScreen" title="Рабочий стол Iron Fox Studio" src="about:blank"></iframe>
+              <div class="crt-boot-screen" id="crtBootScreen" aria-hidden="true">
+                <div class="crt-boot-brand"><span class="boot-windows-mark">▰</span><span class="boot-brand-iron">Iron</span><strong>FOX</strong><em>Studio</em></div>
+                <div class="crt-boot-message" id="crtBootMessage">Запуск Iron Fox Studio...</div>
+                <div class="crt-boot-bar"><i></i></div>
+              </div><span class="glass-glare"></span>
             </div>
           </button>
           <div class="screen-os-switch" role="group" aria-label="Выбрать систему">

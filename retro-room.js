@@ -130,20 +130,23 @@
       window.clearTimeout(bootTimer);
       bootTimer = window.setTimeout(() => {
         setComputerState("on");
+        const xpFrame = document.getElementById("xpLiveScreen");
+        if (xpFrame && xpFrame.getAttribute("src") === "about:blank") {
+          xpFrame.src = `retro-os.html?os=${bootOS}&embedded=1`;
+        }
         if (crtBootMessage) crtBootMessage.textContent = "Система готова";
       }, 3600);
     } else {
       window.clearTimeout(bootTimer);
       stopStartupSound();
       setComputerState("off");
+      const xpFrame = document.getElementById("xpLiveScreen");
+      if (xpFrame) xpFrame.src = "about:blank";
     }
   });
 
   openButton?.addEventListener("click", () => {
-    if (computerState !== "on") return;
-    boot.classList.add("show");
-    boot.setAttribute("aria-hidden", "false");
-    window.setTimeout(() => { window.location.href = `retro-os.html?os=${selectedOS}`; }, 850);
+    // The monitor is a display surface; the physical tower button controls power.
   });
 
   setComputerState("off");

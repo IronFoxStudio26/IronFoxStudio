@@ -415,3 +415,98 @@ body.retro-home { min-height:100svh; }
   display:block !important;
   pointer-events:auto !important;
 }
+
+
+/* Integrated XP desktop inside the existing monitor; keep room and lighting untouched. */
+#openComputer {
+  display:block !important;
+  pointer-events:auto !important;
+  position:absolute;
+  z-index:12;
+  left:23.6%;
+  top:21.1%;
+  width:33.4%;
+  height:37.2%;
+  min-width:190px;
+  min-height:130px;
+  max-width:65%;
+  max-height:70%;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:4%;
+  background:transparent;
+  box-shadow:none;
+  overflow:visible;
+  resize:both;
+}
+#openComputer .crt-glass {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  border-radius:4%;
+  background:#050609;
+  box-shadow:inset 0 0 22px #000;
+}
+#computerPower {
+  display:block !important;
+  pointer-events:auto !important;
+  position:absolute;
+  z-index:18;
+  left:54.4%;
+  top:63%;
+  width:3.2%;
+  height:4.1%;
+  min-width:22px;
+  min-height:22px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  box-shadow:none;
+  cursor:pointer;
+}
+.power-led { display:none !important; }
+.xp-live-screen {
+  display:none;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#000;
+}
+.crt-shell.computer-on #xpLiveScreen { display:block; }
+.crt-shell.computer-on #screenDesktopPreview { display:none !important; }
+.crt-shell.computer-booting #openComputer .crt-boot-screen {
+  display:flex !important;
+  opacity:1 !important;
+}
+.crt-shell.computer-off #xpLiveScreen,
+.crt-shell.computer-booting #xpLiveScreen { display:none; }
+.crt-boot-screen {
+  display:none;
+  position:absolute;
+  inset:0;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8%;
+  color:#fff;
+  background:radial-gradient(ellipse at center,#252525,#050505 72%);
+  font-family:Tahoma,Arial,sans-serif;
+}
+.crt-boot-brand { display:flex; align-items:baseline; gap:5px; text-shadow:1px 2px 3px #000; }
+.boot-windows-mark { color:#f3a62d; font-size:clamp(16px,3vw,34px); transform:rotate(-12deg); margin-right:4px; }
+.boot-brand-iron { font-size:clamp(9px,1.3vw,16px); }
+.crt-boot-brand strong { font-size:clamp(22px,3.2vw,40px); letter-spacing:-1px; }
+.crt-boot-brand em { color:#f4bd35; font-size:clamp(10px,1.4vw,17px); font-style:normal; }
+.crt-boot-message { color:#bbb; font-size:clamp(7px,.8vw,10px); }
+.crt-boot-bar { width:34%; height:5px; border:1px solid #888; border-radius:5px; overflow:hidden; }
+.crt-boot-bar i { display:block; width:30%; height:100%; background:#4d9ce8; animation:xpBootBar 1s linear infinite; }
+@keyframes xpBootBar { from{transform:translateX(-110%)} to{transform:translateX(350%)} }
+@media(max-width:560px) {
+  #openComputer { min-width:125px; min-height:90px; }
+  #computerPower { min-width:17px; min-height:17px; }
+}
