@@ -127,8 +127,8 @@
       scheduleStartupSound(bootOS);
       if (crtBootMessage) {
         crtBootMessage.textContent = selectedOS === "win7"
-          ? "Starting Windows 7..."
-          : "Запуск Windows XP...";
+          ? "Starting Iron Fox Studio..."
+          : "Запуск Iron Fox Studio...";
       }
       window.clearTimeout(bootTimer);
       bootTimer = window.setTimeout(() => {

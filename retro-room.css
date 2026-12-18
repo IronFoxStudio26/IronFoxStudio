@@ -569,3 +569,70 @@ body.retro-home { min-height:100svh; }
   outline:2px solid #f2d18a;
   outline-offset:3px;
 }
+
+
+/* Iron Fox Studio branded Windows XP-style startup screen. */
+.photo-monitor-screen .crt-boot-screen {
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:8%;
+  color:#fff;
+  background:radial-gradient(ellipse at 50% 45%,#20242a 0%,#080a0e 72%,#020305 100%);
+  font-family:Tahoma,Arial,sans-serif;
+}
+.computer-scene.computer-booting .photo-monitor-screen .crt-boot-screen {
+  display:flex;
+  opacity:1;
+  visibility:visible;
+}
+.photo-monitor-screen .crt-boot-brand {
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  letter-spacing:0;
+  text-shadow:1px 2px 3px #000;
+}
+.photo-monitor-screen .boot-windows-mark {
+  width:clamp(23px,4vw,48px);
+  height:auto;
+  align-self:center;
+  margin-right:5px;
+  filter:drop-shadow(1px 2px 2px #000);
+}
+.photo-monitor-screen .boot-brand-iron {
+  color:#fff;
+  font:400 clamp(10px,1.35vw,17px) Tahoma,Arial,sans-serif;
+}
+.photo-monitor-screen .crt-boot-brand strong {
+  color:#fff;
+  font:bold clamp(24px,3.8vw,46px) Tahoma,Arial,sans-serif;
+  letter-spacing:-1.5px;
+}
+.photo-monitor-screen .crt-boot-brand em {
+  color:#f5c342;
+  font:400 clamp(11px,1.55vw,19px) Tahoma,Arial,sans-serif;
+}
+.photo-monitor-screen .crt-boot-message {
+  color:#c8cbd0;
+  font:400 clamp(7px,.8vw,10px) Tahoma,Arial,sans-serif;
+}
+.photo-monitor-screen .crt-boot-bar {
+  width:32%;
+  height:5px;
+  overflow:hidden;
+  border:1px solid #7d858d;
+  border-radius:4px;
+}
+.photo-monitor-screen .crt-boot-bar i {
+  display:block;
+  width:28%;
+  height:100%;
+  background:linear-gradient(90deg,#1765b8,#8bc8ff);
+  animation:ironFoxXpProgress 1.15s linear infinite;
+}
+@keyframes ironFoxXpProgress {
+  from { transform:translateX(-115%); }
+  to { transform:translateX(370%); }
+}
