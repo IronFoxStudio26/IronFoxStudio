@@ -636,3 +636,24 @@ body.retro-home { min-height:100svh; }
   from { transform:translateX(-115%); }
   to { transform:translateX(370%); }
 }
+
+
+/* Alignment correction: hit areas match the actual room artwork (1671 x 941). */
+.computer-scene { position:relative; }
+.photo-monitor-screen {
+  left:33.4% !important; top:40.2% !important; width:21.5% !important; height:27.3% !important;
+  z-index:20 !important; pointer-events:none !important; border-radius:3% !important;
+}
+.photo-monitor-screen .crt-boot-screen,
+.photo-monitor-screen .xp-live-screen { border-radius:3%; }
+.photo-tower-power, #computerPower {
+  display:block !important; position:absolute !important;
+  left:72.1% !important; top:61.8% !important; width:3.0% !important; height:4.2% !important;
+  min-width:24px !important; min-height:24px !important; z-index:30 !important;
+  padding:0 !important; margin:0 !important; border:0 !important; border-radius:50% !important;
+  background:transparent !important; box-shadow:none !important; opacity:0.01 !important;
+  pointer-events:auto !important; cursor:pointer !important; transform:translate(-50%,-50%);
+}
+.photo-tower-power:focus-visible, #computerPower:focus-visible {
+  opacity:0.35 !important; outline:2px solid #f4d18a !important; outline-offset:2px;
+}
